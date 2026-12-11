@@ -1,16 +1,32 @@
-## Hi there 👋
+## Timur Mirzoev
+
+IT student based in Baku, Azerbaijan. I'm getting into low-level Linux — kernels, drivers and firmware — and recently landed my first kernel fix.
+
+### Linux kernel
+
+**pinctrl: intel: Mask and clear interrupts before requesting the IRQ**  
+Status: applied to the Intel pinctrl tree (maintainer: Andy Shevchenko), tagged for stable kernels.
+
+Fixes a boot-time lockup on Intel Meteor Lake systems after a warm reboot. Firmware could leave a GPIO interrupt pending, and the Intel GPIO driver enabled its handler before its IRQ domain existed. The interrupt was then delivered to an unrelated device (the NVMe controller), producing an interrupt storm of roughly 220,000 interrupts in 38 seconds and a CPU soft lockup. The underlying ordering issue dated back to 2015.
+
+- Root-caused with boot-time kprobes, pstore crash logs and repeated load/reboot testing on real hardware
+- Reviewed and iterated with the subsystem maintainers over three revisions
+- Developed with AI-assisted tooling (Claude Code); investigation, hardware testing and review handled by me
+
+[Bug report](https://lore.kernel.org/linux-gpio/CANRTNrMwu27kejOB=G3XoTKHuD5wbwvjymyEmThWB_zFkBH6Sg@mail.gmail.com/) · [Patch and review](https://lore.kernel.org/linux-gpio/20261211-pinctrl-intel-mask-before-irq-v3-1-5646c7f70ed7@gmail.com/)
+
+### Areas of interest
+
+- Linux kernel internals: device drivers, IRQ subsystem, ACPI, boot process
+- Firmware and platform: UEFI, embedded controllers, power and thermal management
+- Linux on consumer laptops: hardware enablement and stability
 
 <!--
-**TimurMirzoev/TimurMirzoev** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+### Projects
 
-Here are some ideas to get you started:
-
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
+**[Vortex](https://github.com/TimurMirzoev/vortex)** — fan and thermal control for ASUS Vivobook laptops on Linux: kernel module, system daemon and KDE Plasma widget.
 -->
+
+### Languages
+
+Russian (native) · Azerbaijani · English (C1)
