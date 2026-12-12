@@ -21,9 +21,11 @@ Fixes a boot-time lockup on Intel Meteor Lake systems after a warm reboot. Firmw
 - Firmware and platform: UEFI, embedded controllers, power and thermal management
 - Linux on consumer laptops: hardware enablement and stability
 
-<!--
 ### Projects
 
+**[n6506mj-ec-clamp](https://github.com/TimurMirzoev/n6506mj-ec-clamp)** — root cause and Linux workaround for an embedded-controller firmware bug on the ASUS Vivobook Pro 15 N6506MJ: after some cold starts on battery the EC sends power limits 8× too low and the CPU is stuck at ~400 MHz / 8 W.
+
+<!--
 **[Vortex](https://github.com/TimurMirzoev/vortex)** — fan and thermal control for ASUS Vivobook laptops on Linux: kernel module, system daemon and KDE Plasma widget.
 -->
 
